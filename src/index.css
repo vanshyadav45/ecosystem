@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #10b981;
+    --primary-dark: #059669;
+    --primary-glow: rgba(16, 185, 129, 0.3);
+    --secondary: #3b82f6;
+    --accent: #dcfce7;
+    --background: #020617;
+    --surface: #0f172a;
+    --glass: rgba(15, 23, 42, 0.6);
+    --glass-light: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+  }
+
+  * {
+    @apply m-0 p-0 box-border;
+  }
+
+  body {
+    @apply bg-background text-text font-main antialiased overflow-x-hidden;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+
+  a {
+    @apply transition-all duration-300;
+  }
+}
+
+@layer components {
+
+  /* Glassmorphism utility */
+  .glass {
+    @apply bg-surface/60 backdrop-blur-xl border border-white/10 shadow-glass;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-[20px] p-6 transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply -translate-y-1 bg-white/[0.05] shadow-glass-hover;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply px-7 py-3 rounded-xl font-semibold cursor-pointer transition-all duration-300 inline-flex items-center gap-2 border-none text-base;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-primary-dark text-white shadow-glass;
+  }
+
+  .btn-primary:hover {
+    @apply scale-[1.02] shadow-glass-hover;
+  }
+
+  .btn-glass {
+    @apply bg-white/[0.03] text-white border border-white/10 backdrop-blur-sm;
+  }
+
+  .btn-glass:hover {
+    @apply bg-white/10;
+  }
+
+  .section {
+    @apply py-20 px-[5%];
+  }
+
+  .sticker {
+    @apply absolute pointer-events-none -z-10 opacity-[0.15] blur-[1px];
+  }
+}
+
+@layer utilities {
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+}
+
+/* Custom scrollbar - keep outside @layer if needed or inside base */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-700;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
